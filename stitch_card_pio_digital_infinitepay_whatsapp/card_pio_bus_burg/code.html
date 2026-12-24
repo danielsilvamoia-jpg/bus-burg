@@ -1,0 +1,750 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio — Bus Burg</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#C81E1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#991B1B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#18181B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#18181B',
+        'light-tertiary': '#B91C1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F9',
+        'light-on-background': '#111111',
+        'light-surface': '#F9F9F9',
+        'light-surface-dim': '#E4E4E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F5',
+        'light-surface-container': '#EEEEEE',
+        'light-surface-container-high': '#E4E4E7',
+        'light-surface-container-highest': '#D4D4D8',
+        'light-on-surface': '#111111',
+        'light-surface-variant': '#FEE2E2',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-inverse-surface': '#111111',
+        'light-inverse-on-surface': '#FFFFFF',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690005',
+        'dark-primary-container': '#C81E1E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E4E4E7',
+        'dark-on-secondary': '#18181B',
+        'dark-secondary-container': '#27272A',
+        'dark-on-secondary-container': '#F4F4F5',
+        'dark-tertiary': '#FCA5A5',
+        'dark-on-tertiary': '#7F1D1D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121212',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#121212',
+        'dark-surface-dim': '#121212',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#3F3F46',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F1D1D',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#111111',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Barlow Condensed"', 'sans-serif'],
+        'body': ['"Lexend"', 'sans-serif'],
+        'label': ['"Lexend"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Lexend:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- STEP 1: CARDÁPIO -->
+    <div id="step-cardapio" class="flex-1 flex flex-col">
+    <!-- Compact Black Brand Header -->
+    <header class="sticky top-0 z-20 bg-light-inverse-surface text-light-inverse-on-surface border-b-2 border-light-primary">
+      <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_bus</span>
+          </div>
+          <div>
+            <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-inverse-on-surface tracking-tight uppercase">BUS BURG</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-dim">Smash artesanal • 15–25 min</p>
+          </div>
+        </div>
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md">Aberto</span>
+        </span>
+      </div>
+
+      <!-- Horizontal Category Filter Chips -->
+      <nav aria-label="Categorias do cardápio" class="bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm flex items-center gap-gutter-sm overflow-x-auto">
+        <button data-category="todos" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-body text-label-md">Todos</span>
+        </button>
+        <button data-category="burgers" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:border-light-on-surface">
+          <span data-design-text-token="label-md" class="font-body text-label-md">Burgers</span>
+        </button>
+        <button data-category="combos" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:border-light-on-surface">
+          <span data-design-text-token="label-md" class="font-body text-label-md">Combos</span>
+        </button>
+        <button data-category="porcoes" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:border-light-on-surface">
+          <span data-design-text-token="label-md" class="font-body text-label-md">Porções</span>
+        </button>
+        <button data-category="bebidas" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:border-light-on-surface">
+          <span data-design-text-token="label-md" class="font-body text-label-md">Bebidas</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Menu List -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-md">
+      <div class="flex items-baseline justify-between">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface uppercase">Cardápio da Rota</h2>
+        <span id="visible-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">6 itens</span>
+      </div>
+
+      <section id="menu-list" class="grid grid-cols-1 gap-gutter-md" aria-label="Itens do cardápio">
+
+        <!-- Item 1: Linha 01 Smash -->
+        <article data-item-id="linha-01-smash" data-category="burgers" data-name="Linha 01 Smash" data-price="28.90" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm rounded-lg p-gutter-md flex gap-gutter-md items-center">
+          <img src="images/image_1.png" alt="Linha 01 Smash com cheddar duplo e picles" class="w-24 h-24 rounded object-cover border border-light-outline-variant shrink-0">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <header>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Linha 01 Smash</h3>
+                <span data-design-text-token="label-md" class="font-body text-label-md px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">Mais pedido</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty mt-0.5">
+                Blend 160g na chapa, cheddar duplo, picles da casa e molho Bus no brioche.
+              </p>
+            </header>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">R$ 28,90</span>
+              <div role="group" aria-label="Quantidade de Linha 01 Smash" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+                <button type="button" data-action="dec" aria-label="Diminuir Linha 01 Smash" class="btn-dec inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant disabled:opacity-40">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" inputmode="numeric" min="0" max="20" step="1" value="1" aria-label="Quantidade Linha 01 Smash" class="qty-input w-8 text-center bg-transparent border-0 p-0 font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-0">
+                <button type="button" data-action="inc" aria-label="Aumentar Linha 01 Smash" class="btn-inc inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface border border-light-inverse-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Item 2: Expresso Bacon -->
+        <article data-item-id="expresso-bacon" data-category="burgers" data-name="Expresso Bacon" data-price="32.90" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm rounded-lg p-gutter-md flex gap-gutter-md items-center">
+          <img src="images/image_2.png" alt="Expresso Bacon com tiras crocantes e cebola caramelizada" class="w-24 h-24 rounded object-cover border border-light-outline-variant shrink-0">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <header>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Expresso Bacon</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty mt-0.5">
+                Hambúrguer 160g, bacon crocante em tiras, cebola caramelizada e queijo prato.
+              </p>
+            </header>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">R$ 32,90</span>
+              <div role="group" aria-label="Quantidade de Expresso Bacon" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+                <button type="button" data-action="dec" aria-label="Diminuir Expresso Bacon" disabled class="btn-dec inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant disabled:opacity-40">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" inputmode="numeric" min="0" max="20" step="1" value="0" aria-label="Quantidade Expresso Bacon" class="qty-input w-8 text-center bg-transparent border-0 p-0 font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-0">
+                <button type="button" data-action="inc" aria-label="Aumentar Expresso Bacon" class="btn-inc inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface border border-light-inverse-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Item 3: Duplo Terminal -->
+        <article data-item-id="duplo-terminal" data-category="burgers" data-name="Duplo Terminal" data-price="36.50" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm rounded-lg p-gutter-md flex gap-gutter-md items-center">
+          <img src="images/image_3.png" alt="Duplo Terminal com dois blends e salada fresca" class="w-24 h-24 rounded object-cover border border-light-outline-variant shrink-0">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <header>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Duplo Terminal</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty mt-0.5">
+                Dois blends 140g, alface americana, tomate caqui, cheddar e maionese verde.
+              </p>
+            </header>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">R$ 36,50</span>
+              <div role="group" aria-label="Quantidade de Duplo Terminal" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+                <button type="button" data-action="dec" aria-label="Diminuir Duplo Terminal" disabled class="btn-dec inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant disabled:opacity-40">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" inputmode="numeric" min="0" max="20" step="1" value="0" aria-label="Quantidade Duplo Terminal" class="qty-input w-8 text-center bg-transparent border-0 p-0 font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-0">
+                <button type="button" data-action="inc" aria-label="Aumentar Duplo Terminal" class="btn-inc inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface border border-light-inverse-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Item 4: Combo Busão -->
+        <article data-item-id="combo-busao" data-category="combos" data-name="Combo Busão" data-price="42.90" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm rounded-lg p-gutter-md flex gap-gutter-md items-center">
+          <img src="images/image_4.png" alt="Combo Busão com smash burger, fritas e refrigerante" class="w-24 h-24 rounded object-cover border border-light-outline-variant shrink-0">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <header>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Combo Busão</h3>
+                <span data-design-text-token="label-md" class="font-body text-label-md px-gutter-sm py-0.5 rounded-full bg-light-surface-variant text-light-on-surface shrink-0">Economize</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty mt-0.5">
+                Linha 01 Smash + fritas médias crocantes + refrigerante lata 350ml.
+              </p>
+            </header>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">R$ 42,90</span>
+              <div role="group" aria-label="Quantidade de Combo Busão" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+                <button type="button" data-action="dec" aria-label="Diminuir Combo Busão" disabled class="btn-dec inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant disabled:opacity-40">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" inputmode="numeric" min="0" max="20" step="1" value="0" aria-label="Quantidade Combo Busão" class="qty-input w-8 text-center bg-transparent border-0 p-0 font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-0">
+                <button type="button" data-action="inc" aria-label="Aumentar Combo Busão" class="btn-inc inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface border border-light-inverse-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Item 5: Batata Rústica -->
+        <article data-item-id="batata-rustica" data-category="porcoes" data-name="Batata Rústica Cheddar" data-price="18.90" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm rounded-lg p-gutter-md flex gap-gutter-md items-center">
+          <img src="images/image_5.png" alt="Batata Rústica com cheddar cremoso e bacon" class="w-24 h-24 rounded object-cover border border-light-outline-variant shrink-0">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <header>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Batata Rústica Cheddar</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty mt-0.5">
+                Porção 300g com páprica, cheddar cremoso e farofa de bacon crocante.
+              </p>
+            </header>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">R$ 18,90</span>
+              <div role="group" aria-label="Quantidade de Batata Rústica Cheddar" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+                <button type="button" data-action="dec" aria-label="Diminuir Batata Rústica" disabled class="btn-dec inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant disabled:opacity-40">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" inputmode="numeric" min="0" max="20" step="1" value="0" aria-label="Quantidade Batata Rústica" class="qty-input w-8 text-center bg-transparent border-0 p-0 font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-0">
+                <button type="button" data-action="inc" aria-label="Aumentar Batata Rústica" class="btn-inc inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface border border-light-inverse-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Item 6: Refri Gelado -->
+        <article data-item-id="refri-gelado" data-category="bebidas" data-name="Refri Gelado 350ml" data-price="7.50" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm rounded-lg p-gutter-md flex gap-gutter-md items-center">
+          <img src="images/image_6.png" alt="Refrigerante lata 350ml bem gelado" class="w-24 h-24 rounded object-cover border border-light-outline-variant shrink-0">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <header>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Refri Gelado 350ml</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty mt-0.5">
+                Cola, Guaraná ou Limão bem gelado para acompanhar seu lanche.
+              </p>
+            </header>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">R$ 7,50</span>
+              <div role="group" aria-label="Quantidade de Refri Gelado" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+                <button type="button" data-action="dec" aria-label="Diminuir Refri Gelado" class="btn-dec inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant disabled:opacity-40">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" inputmode="numeric" min="0" max="20" step="1" value="1" aria-label="Quantidade Refri Gelado" class="qty-input w-8 text-center bg-transparent border-0 p-0 font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-0">
+                <button type="button" data-action="inc" aria-label="Aumentar Refri Gelado" class="btn-inc inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface border border-light-inverse-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </footer>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Cart Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 flex justify-center pointer-events-none">
+      <div class="w-full max-w-md bg-light-surface-container-lowest border-t border-light-outline-variant shadow-lg px-page-margin py-gutter-md pointer-events-auto">
+        <button id="checkout-cta" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-body font-semibold transition-colors duration-state-change hover:bg-light-primary-container">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-label" data-design-text-token="label-lg" class="font-body text-label-lg">2 itens • Ir para pagamento</span>
+          </div>
+          <span id="cart-total-label" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">R$ 36,40</span>
+        </button>
+      </div>
+    </footer>
+    </div>
+
+    <!-- STEP 2: PAGAMENTO INFINITEPAY -->
+    <div id="step-pagamento" hidden class="flex-1 flex flex-col">
+      <header class="sticky top-0 z-20 bg-light-inverse-surface text-light-inverse-on-surface border-b-2 border-light-primary px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <button id="back-to-menu-btn" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar para o cardápio" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </button>
+          <div>
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-inverse-on-surface uppercase">Pagamento</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-dim">Bus Burg • Checkout InfinitePay</p>
+          </div>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary tabular-nums">#BB-104</span>
+      </header>
+
+      <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg pb-12">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface uppercase">Resumo do pedido</h3>
+            <button id="edit-items-btn" type="button" data-design-text-token="label-md" class="font-body text-label-md text-light-primary underline">Editar itens</button>
+          </header>
+
+          <ul id="summary-items" class="flex flex-col gap-gutter-sm"></ul>
+
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Entrega / Retirada</span>
+              <span id="delivery-fee-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">R$ 6,00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Total a pagar</span>
+              <span id="checkout-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">R$ 42,40</span>
+            </div>
+          </div>
+        </article>
+
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-label="Dados do pedido">
+          <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface uppercase">Seus dados</h3>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-mode="retirada" aria-pressed="false" class="mode-btn px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant text-center transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-body text-label-md">Retirar no Bus</span>
+            </button>
+            <button type="button" data-mode="entrega" aria-pressed="true" class="mode-btn px-gutter-md py-gutter-sm rounded bg-light-inverse-surface text-light-inverse-on-surface border border-light-inverse-surface text-center transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-body text-label-md">Entrega (+ R$ 6,00)</span>
+            </button>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Seu nome</span>
+            <input id="customer-name" type="text" value="Lucas Oliveira" placeholder="Ex: Lucas Oliveira" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+          </label>
+
+          <div id="delivery-details" class="flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Endereço de entrega</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-lg pointer-events-none">location_on</span>
+                <input id="customer-address" type="text" value="Rua das Flores, 240 — Apto 12" placeholder="Rua, número e complemento" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+              </div>
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Ponto de referência (motoboy)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Opcional</span>
+              </div>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-light-primary text-title-lg pointer-events-none">two_wheeler</span>
+                <input id="customer-reference" type="text" placeholder="Ex: Portão preto, em frente à padaria" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-label="Link de pagamento InfinitePay">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">credit_card</span>
+              </span>
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface uppercase">Link InfinitePay</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pix instantâneo ou Cartão de Crédito</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-md" class="font-body text-label-md px-gutter-sm py-0.5 rounded-full bg-light-surface-variant text-light-primary">Seguro</span>
+          </div>
+
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span id="infinitepay-url" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant truncate">https://linknabio.gg/daniel-moia</span>
+            <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">link</span>
+          </div>
+
+          <a id="open-infinitepay-btn" href="https://linknabio.gg/daniel-moia" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body font-semibold transition-colors duration-state-change hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+            <span id="pay-btn-label" data-design-text-token="label-lg" class="font-body text-label-lg">Pagar R$ 42,40 na InfinitePay</span>
+          </a>
+
+          <button id="confirm-payment-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-inverse-surface text-light-inverse-on-surface font-body font-semibold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Já paguei, confirmar e enviar</span>
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <!-- STEP 3: PEDIDO CONFIRMADO / WHATSAPP -->
+    <div id="step-confirmado" hidden class="flex-1 flex flex-col">
+      <header class="sticky top-0 z-20 bg-light-inverse-surface text-light-inverse-on-surface border-b-2 border-light-primary px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_bus</span>
+          </div>
+          <div>
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-inverse-on-surface uppercase">Pedido #BB-104</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-dim">Bus Burg • Pronto para envio</p>
+          </div>
+        </div>
+        <button id="new-order-btn" type="button" data-design-text-token="label-md" class="font-body text-label-md text-light-inverse-on-surface underline">Novo pedido</button>
+      </header>
+
+      <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+        <section class="bg-success-container text-on-success-container border border-light-outline-variant shadow-sm rounded-lg p-gutter-lg flex items-start gap-gutter-md" aria-label="Status do pagamento">
+          <span class="w-10 h-10 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-success-container uppercase">Pagamento aprovado via InfinitePay</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-success-container text-pretty">
+              Agora é só enviar a mensagem abaixo no WhatsApp do Bus Burg para iniciar o preparo na chapa.
+            </p>
+          </div>
+        </section>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">chat</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface uppercase">Mensagem do pedido</h3>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">(61) 99982-5199</span>
+          </header>
+
+          <pre id="whatsapp-preview" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface whitespace-pre-wrap bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md leading-relaxed"></pre>
+
+          <a id="send-whatsapp-btn" href="https://wa.me/5561999825199" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-success text-on-success font-body font-semibold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Enviar pedido no WhatsApp</span>
+          </a>
+        </article>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = '5561999825199';
+      const DELIVERY_FEE = 6.00;
+      const stepCardapio = document.getElementById('step-cardapio');
+      const stepPagamento = document.getElementById('step-pagamento');
+      const stepConfirmado = document.getElementById('step-confirmado');
+
+      const cards = Array.from(document.querySelectorAll('.menu-card'));
+      const chips = Array.from(document.querySelectorAll('.category-chip'));
+      const visibleCountEl = document.getElementById('visible-count');
+      const countLabelEl = document.getElementById('cart-count-label');
+      const totalLabelEl = document.getElementById('cart-total-label');
+      const checkoutCta = document.getElementById('checkout-cta');
+
+      const summaryList = document.getElementById('summary-items');
+      const deliveryFeeLabel = document.getElementById('delivery-fee-label');
+      const checkoutTotalEl = document.getElementById('checkout-total');
+      const payBtnLabel = document.getElementById('pay-btn-label');
+      const deliveryDetails = document.getElementById('delivery-details');
+      const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+      const backToMenuBtn = document.getElementById('back-to-menu-btn');
+      const editItemsBtn = document.getElementById('edit-items-btn');
+      const confirmPaymentBtn = document.getElementById('confirm-payment-btn');
+      const newOrderBtn = document.getElementById('new-order-btn');
+
+      let deliveryMode = 'entrega';
+
+      function formatBRL(value) {
+        return 'R$ ' + value.toFixed(2).replace('.', ',');
+      }
+
+      function showStep(step) {
+        stepCardapio.hidden = step !== 'cardapio';
+        stepPagamento.hidden = step !== 'pagamento';
+        stepConfirmado.hidden = step !== 'confirmado';
+        window.scrollTo(0, 0);
+      }
+
+      function getCartItems() {
+        const items = [];
+        cards.forEach((card) => {
+          const qty = parseInt(card.querySelector('.qty-input').value || '0', 10);
+          if (qty > 0) {
+            items.push({
+              id: card.dataset.itemId,
+              name: card.dataset.name,
+              price: parseFloat(card.dataset.price),
+              qty: qty
+            });
+          }
+        });
+        return items;
+      }
+
+      function updateSummary() {
+        let totalQty = 0;
+        let totalPrice = 0;
+        cards.forEach((card) => {
+          const input = card.querySelector('.qty-input');
+          const decBtn = card.querySelector('.btn-dec');
+          const qty = Math.max(0, Math.min(20, parseInt(input.value || '0', 10)));
+          input.value = qty;
+          decBtn.disabled = qty <= 0;
+          totalQty += qty;
+          totalPrice += qty * parseFloat(card.dataset.price);
+        });
+
+        totalLabelEl.textContent = formatBRL(totalPrice);
+        if (totalQty === 0) {
+          countLabelEl.textContent = 'Selecione um item';
+          checkoutCta.disabled = true;
+          checkoutCta.classList.add('opacity-60', 'pointer-events-none');
+        } else {
+          const itemWord = totalQty === 1 ? 'item' : 'itens';
+          countLabelEl.textContent = totalQty + ' ' + itemWord + ' • Ir para pagamento';
+          checkoutCta.disabled = false;
+          checkoutCta.classList.remove('opacity-60', 'pointer-events-none');
+        }
+      }
+
+      function renderCheckout() {
+        const items = getCartItems();
+        summaryList.innerHTML = '';
+        let subtotal = 0;
+        items.forEach((it) => {
+          const lineTotal = it.price * it.qty;
+          subtotal += lineTotal;
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-gutter-sm';
+          li.innerHTML =
+            '<span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">' +
+            it.qty + 'x ' + it.name +
+            '</span>' +
+            '<span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">' +
+            formatBRL(lineTotal) +
+            '</span>';
+          summaryList.appendChild(li);
+        });
+
+        const fee = deliveryMode === 'entrega' ? DELIVERY_FEE : 0;
+        const total = subtotal + fee;
+        deliveryFeeLabel.textContent = deliveryMode === 'entrega' ? formatBRL(fee) : 'Grátis (Retirada)';
+        checkoutTotalEl.textContent = formatBRL(total);
+        payBtnLabel.textContent = 'Pagar ' + formatBRL(total) + ' na InfinitePay';
+      }
+
+      function renderConfirmation() {
+        const items = getCartItems();
+        const subtotal = items.reduce((acc, it) => acc + it.price * it.qty, 0);
+        const fee = deliveryMode === 'entrega' ? DELIVERY_FEE : 0;
+        const total = subtotal + fee;
+        const customerName = (document.getElementById('customer-name').value || 'Cliente Bus Burg').trim();
+        const customerAddress = (document.getElementById('customer-address').value || '').trim();
+        const customerReference = (document.getElementById('customer-reference').value || '').trim();
+
+        const modeText = deliveryMode === 'entrega'
+          ? 'Entrega' + (customerAddress ? ' (' + customerAddress + ')' : '')
+          : 'Retirar no Bus';
+        const refLine = (deliveryMode === 'entrega' && customerReference)
+          ? 'Referência (motoboy): ' + customerReference
+          : '';
+        const itemLines = items.map((it) => {
+          return '- ' + it.qty + 'x ' + it.name + ' (' + formatBRL(it.price * it.qty) + ')';
+        }).join('\n');
+
+        const messageParts = [
+          '*NOVO PEDIDO BUS BURG — #BB-104*',
+          'Cliente: ' + customerName,
+          'Modalidade: ' + modeText
+        ];
+        if (refLine) messageParts.push(refLine);
+        messageParts.push('', 'Itens:', itemLines, '', 'Total: ' + formatBRL(total), 'Pagamento: PAGO via InfinitePay ✅');
+        const message = messageParts.join('\n');
+
+        document.getElementById('whatsapp-preview').textContent = message;
+        document.getElementById('send-whatsapp-btn').href =
+          'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+      }
+
+      cards.forEach((card) => {
+        const input = card.querySelector('.qty-input');
+        card.querySelector('.btn-inc').addEventListener('click', () => {
+          input.value = Math.min(20, (parseInt(input.value || '0', 10) + 1));
+          updateSummary();
+        });
+        card.querySelector('.btn-dec').addEventListener('click', () => {
+          input.value = Math.max(0, (parseInt(input.value || '0', 10) - 1));
+          updateSummary();
+        });
+        input.addEventListener('change', updateSummary);
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cat = chip.dataset.category;
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.classList.toggle('bg-light-primary', active);
+            c.classList.toggle('text-light-on-primary', active);
+            c.classList.toggle('border-light-primary', active);
+            c.classList.toggle('bg-light-surface-container-lowest', !active);
+            c.classList.toggle('text-light-on-surface', !active);
+            c.classList.toggle('border-light-outline-variant', !active);
+          });
+          let shown = 0;
+          cards.forEach((card) => {
+            const match = cat === 'todos' || card.dataset.category === cat;
+            card.hidden = !match;
+            if (match) shown++;
+          });
+          visibleCountEl.textContent = shown + (shown === 1 ? ' item' : ' itens');
+        });
+      });
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          deliveryMode = btn.dataset.mode;
+          deliveryDetails.hidden = deliveryMode !== 'entrega';
+          modeBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-inverse-surface', active);
+            b.classList.toggle('text-light-inverse-on-surface', active);
+            b.classList.toggle('border-light-inverse-surface', active);
+            b.classList.toggle('bg-light-surface-container-low', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+          });
+          renderCheckout();
+        });
+      });
+
+      checkoutCta.addEventListener('click', () => {
+        renderCheckout();
+        showStep('pagamento');
+      });
+
+      backToMenuBtn.addEventListener('click', () => showStep('cardapio'));
+      editItemsBtn.addEventListener('click', () => showStep('cardapio'));
+
+      confirmPaymentBtn.addEventListener('click', () => {
+        renderConfirmation();
+        showStep('confirmado');
+      });
+
+      newOrderBtn.addEventListener('click', () => showStep('cardapio'));
+
+      updateSummary();
+    })();
+  </script>
+
+
+</body></html>

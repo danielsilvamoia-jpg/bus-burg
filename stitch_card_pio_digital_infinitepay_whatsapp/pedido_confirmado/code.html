@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido Confirmado — Bus Burg</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#C81E1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#991B1B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#18181B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#18181B',
+        'light-tertiary': '#B91C1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F9',
+        'light-on-background': '#111111',
+        'light-surface': '#F9F9F9',
+        'light-surface-dim': '#E4E4E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F5',
+        'light-surface-container': '#EEEEEE',
+        'light-surface-container-high': '#E4E4E7',
+        'light-surface-container-highest': '#D4D4D8',
+        'light-on-surface': '#111111',
+        'light-surface-variant': '#FEE2E2',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-inverse-surface': '#111111',
+        'light-inverse-on-surface': '#FFFFFF',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690005',
+        'dark-primary-container': '#C81E1E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E4E4E7',
+        'dark-on-secondary': '#18181B',
+        'dark-secondary-container': '#27272A',
+        'dark-on-secondary-container': '#F4F4F5',
+        'dark-tertiary': '#FCA5A5',
+        'dark-on-tertiary': '#7F1D1D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121212',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#121212',
+        'dark-surface-dim': '#121212',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#3F3F46',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F1D1D',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#111111',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Barlow Condensed"', 'sans-serif'],
+        'body': ['"Lexend"', 'sans-serif'],
+        'label': ['"Lexend"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Lexend:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Black Header -->
+    <header class="sticky top-0 z-20 bg-light-inverse-surface text-light-inverse-on-surface border-b-2 border-light-primary px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_bus</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-inverse-on-surface uppercase">Pedido #BB-104</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-dim">Bus Burg • Pronto para envio</p>
+        </div>
+      </div>
+      <a href="../cardapio-bus-burg/CardapioBusBurg.html" data-design-text-token="label-md" class="font-body text-label-md text-light-inverse-on-surface underline">Novo pedido</a>
+    </header>
+
+    <!-- Main Confirmation -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Payment Approved Banner -->
+      <section class="bg-success-container text-on-success-container border border-light-outline-variant shadow-sm rounded-lg p-gutter-lg flex items-start gap-gutter-md" aria-label="Status do pagamento">
+        <span class="w-10 h-10 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-success-container uppercase">Pagamento aprovado via InfinitePay</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-success-container text-pretty">
+            Agora é só enviar a mensagem abaixo no WhatsApp do Bus Burg para iniciar o preparo na chapa.
+          </p>
+        </div>
+      </section>
+
+      <!-- WhatsApp Message Preview Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">chat</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface uppercase">Mensagem do pedido</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">(61) 99982-5199</span>
+        </header>
+
+        <pre id="whatsapp-preview" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface whitespace-pre-wrap bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md leading-relaxed">*NOVO PEDIDO BUS BURG — #BB-104*
+Cliente: Lucas Oliveira
+Modalidade: Retirar no Bus
+
+Itens:
+- 1x Linha 01 Smash (R$ 28,90)
+- 1x Refri Gelado 350ml (R$ 7,50)
+
+Total: R$ 36,40
+Pagamento: PAGO via InfinitePay ✅</pre>
+
+        <a id="send-whatsapp-btn" href="https://wa.me/5561999825199" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-success text-on-success font-body font-semibold transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Enviar pedido no WhatsApp</span>
+        </a>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const ORDER_KEY = 'busburg_order_v1';
+      const WHATSAPP_NUMBER = '5561999825199';
+      const DEFAULT_ORDER = {
+        code: '#BB-104',
+        items: [
+          { name: 'Linha 01 Smash', qty: 1, price: 28.90 },
+          { name: 'Refri Gelado 350ml', qty: 1, price: 7.50 }
+        ],
+        deliveryMode: 'retirada',
+        deliveryFee: 0,
+        total: 36.40,
+        customerName: 'Lucas Oliveira',
+        customerAddress: '',
+        customerReference: '',
+        paidVia: 'InfinitePay'
+      };
+
+      let order = DEFAULT_ORDER;
+      try {
+        const raw = localStorage.getItem(ORDER_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items)) order = parsed;
+        }
+      } catch (e) {}
+
+      function formatBRL(v) {
+        return 'R$ ' + v.toFixed(2).replace('.', ',');
+      }
+
+      const modeText = order.deliveryMode === 'entrega'
+        ? 'Entrega' + (order.customerAddress ? ' (' + order.customerAddress + ')' : '')
+        : 'Retirar no Bus';
+
+      const refLine = (order.deliveryMode === 'entrega' && order.customerReference)
+        ? 'Referência (motoboy): ' + order.customerReference
+        : '';
+
+      const itemLines = order.items.map((it) => {
+        return '- ' + it.qty + 'x ' + it.name + ' (' + formatBRL(it.price * it.qty) + ')';
+      }).join('\n');
+
+      const messageParts = [
+        '*NOVO PEDIDO BUS BURG — ' + order.code + '*',
+        'Cliente: ' + order.customerName,
+        'Modalidade: ' + modeText
+      ];
+      if (refLine) messageParts.push(refLine);
+      messageParts.push('', 'Itens:', itemLines, '', 'Total: ' + formatBRL(order.total), 'Pagamento: PAGO via ' + order.paidVia + ' ✅');
+      const message = messageParts.join('\n');
+
+      document.getElementById('whatsapp-preview').textContent = message;
+      document.getElementById('send-whatsapp-btn').href =
+        'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+    })();
+  </script>
+
+
+</body></html>
